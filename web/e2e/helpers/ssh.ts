@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process'
 
-export const deviceHost = process.env.PLAYWRIGHT_DEVICE_HOST ?? `navidrome.${process.env.PLAYWRIGHT_DOMAIN ?? 'bookworm.com'}`
+export const deviceHost = process.env.PLAYWRIGHT_DEVICE_HOST ?? `navidrome.${process.env.PLAYWRIGHT_DOMAIN ?? 'trixie.com'}`
 export const sshUser = process.env.PLAYWRIGHT_SSH_USER ?? 'root'
 export const sshPassword = process.env.PLAYWRIGHT_SSH_PASSWORD ?? process.env.PLAYWRIGHT_PASSWORD ?? 'Password1'
 

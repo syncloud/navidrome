@@ -3,13 +3,13 @@ local version = '0.62.0-apikey';
 local go = '1.25';
 local nginx = '1.30.7';
 local python = '3.12-slim-bookworm';
-local platform = '26.06.01';
+local platform = '26.12.01';
 local playwright = 'v1.59.1-jammy';
 local store_publisher = 'stable-346';
-local distros = ['bookworm', 'buster'];
+local distros = ['trixie', 'bookworm'];
 
-local platform_image(distro, arch) =
-  'syncloud/platform-' + distro + '-' + arch + ':' + platform;
+local platform_image(distro) =
+  'syncloud/platform-' + distro + ':' + platform;
 
 local build(arch, ui) = [{
   kind: 'pipeline',
@@ -28,7 +28,7 @@ local build(arch, ui) = [{
   ] + [
     {
       name: 'nginx test ' + distro,
-      image: platform_image(distro, arch),
+      image: platform_image(distro),
       commands: ['./nginx/test.sh'],
     }
     for distro in distros
@@ -41,7 +41,7 @@ local build(arch, ui) = [{
   ] + [
     {
       name: 'navidrome test ' + distro,
-      image: platform_image(distro, arch),
+      image: platform_image(distro),
       commands: ['./navidrome/test.sh ' + version],
     }
     for distro in distros
@@ -54,7 +54,7 @@ local build(arch, ui) = [{
   ] + [
     {
       name: 'cli test ' + distro,
-      image: platform_image(distro, arch),
+      image: platform_image(distro),
       commands: ['./cli/test.sh'],
     }
     for distro in distros
@@ -116,7 +116,7 @@ local build(arch, ui) = [{
   services: [
     {
       name: name + '.' + distro + '.com',
-      image: platform_image(distro, arch),
+      image: platform_image(distro),
       privileged: true,
       entrypoint: ['/bin/sh', '-c', "mkdir -p /etc/systemd/system/snapd.service.d && printf '[Service]\\nExecStartPost=/bin/sh -c \"/usr/bin/snap set system refresh.hold=2099-01-01T00:00:00Z\"\\n' > /etc/systemd/system/snapd.service.d/disable-refresh.conf && exec /sbin/init"],
       volumes: [

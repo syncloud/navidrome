@@ -5,7 +5,7 @@ import { ssh } from '../helpers/ssh'
 
 const username = process.env.PLAYWRIGHT_USER!
 const password = process.env.PLAYWRIGHT_PASSWORD!
-const domain = process.env.PLAYWRIGHT_DOMAIN ?? 'bookworm.com'
+const domain = process.env.PLAYWRIGHT_DOMAIN ?? 'trixie.com'
 const appDomain = `navidrome.${domain}`
 
 test('create an API key on the account page and authenticate with it', async ({ page, baseURL }, info) => {
